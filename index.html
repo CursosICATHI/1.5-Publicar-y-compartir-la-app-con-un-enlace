@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Publicar y compartir la app con un enlace</title>
+<style>
+
+    @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&display=swap');
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Montserrat', sans-serif; background: #f0f2f5; color: #333; }
+    .slide { width: 100%; max-width: 1024px; margin: 20px auto; background: #fff; border-radius: 20px; box-shadow: 0 8px 30px rgba(0,0,0,0.12); overflow: hidden; min-height: 500px; display: flex; flex-direction: column; }
+    .slide-header { background: #3d5a96; padding: 18px 30px; display: flex; align-items: center; justify-content: space-between; }
+    .slide-header h2 { color: #fff; font-size: 20px; font-weight: 700; }
+    .slide-header .num { color: rgba(255,255,255,0.6); font-size: 14px; }
+    .slide-body { padding: 30px; flex: 1; }
+    .slide-footer { background: #2e4575; padding: 10px 30px; display: flex; justify-content: space-between; color: rgba(255,255,255,0.7); font-size: 12px; }
+    .portada { min-height: 90vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; position: relative; overflow: hidden; }
+    .portada-bg { position: absolute; inset: 0; background: linear-gradient(135deg, #3d5a96 0%, #e8755c 50%, #d05a7e 100%); z-index: 0; }
+    .portada .franja1 { position: absolute; bottom: 0; left: 0; right: 0; height: 12px; background: #e8755c; z-index: 1; }
+    .portada .franja2 { position: absolute; top: 0; right: 0; width: 25%; height: 8%; background: #d05a7e; z-index: 1; }
+    .portada .franja3 { position: absolute; bottom: 0; left: 0; width: 10%; height: 18%; background: #d05a7e; z-index: 1; }
+    .portada .franja4 { position: absolute; bottom: 0; right: 0; width: 15%; height: 12%; background: #e8755c; z-index: 1; }
+    .portada-content { position: relative; z-index: 2; padding: 40px; }
+    .portada .campus { color: rgba(255,255,255,0.7); font-size: 13px; letter-spacing: 4px; font-weight: 700; margin-bottom: 40px; }
+    .portada h1 { color: #fff; font-size: 48px; font-weight: 900; line-height: 1.2; margin-bottom: 8px; text-shadow: 3px 3px 12px rgba(0,0,0,0.2); }
+    .portada h1 span { display: block; font-size: 32px; font-weight: 600; }
+    .portada .tema-label { color: rgba(255,255,255,0.85); font-size: 18px; margin-top: 50px; }
+    .portada .tema { color: #fff; font-size: 28px; font-weight: 700; margin-top: 8px; }
+    .portada .instituto { color: rgba(255,255,255,0.75); font-size: 15px; margin-top: 50px; }
+    .portada .fecha { color: rgba(255,255,255,0.55); font-size: 13px; margin-top: 10px; }
+    h3 { color: #3d5a96; font-size: 22px; margin-bottom: 20px; }
+    h4 { color: #3d5a96; font-size: 18px; margin-bottom: 12px; }
+    .block { background: #fdf4f0; border-left: 5px solid #e8755c; padding: 18px 20px; border-radius: 0 10px 10px 0; margin: 15px 0; }
+    .block-title { font-weight: 700; color: #e8755c; margin-bottom: 6px; }
+    .block-blue { background: #eff2f8; border-left: 5px solid #3d5a96; }
+    .block-blue .block-title { color: #3d5a96; }
+    .block-pink { background: #fdf0f4; border-left: 5px solid #d05a7e; }
+    .block-pink .block-title { color: #d05a7e; }
+    .block-vino { background: #fdf0f2; border-left: 5px solid #691b31; }
+    .block-vino .block-title { color: #691b31; }
+    ul, ol { padding-left: 22px; line-height: 2; }
+    li { margin-bottom: 4px; }
+    .columns { display: flex; gap: 30px; }
+    .columns > div { flex: 1; }
+    table { width: 100%; border-collapse: collapse; margin: 15px 0; }
+    th, td { border: 1px solid #ddd; padding: 10px 14px; text-align: left; }
+    th { background: #3d5a96; color: #fff; }
+    tr:nth-child(even) { background: #f8f9fc; }
+    .tag { display: inline-block; background: #3d5a96; color: #fff; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; margin-right: 6px; }
+    .center { text-align: center; }
+    .final { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 400px; text-align: center; }
+    .final h2 { color: #3d5a96; font-size: 32px; margin-bottom: 20px; }
+    .final p { color: #666; font-size: 18px; }
+    .nav-bar { max-width: 1024px; margin: 10px auto; display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+    .nav-bar button { background: #3d5a96; color: #fff; border: none; padding: 8px 16px; border-radius: 8px; cursor: pointer; font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 13px; transition: all 0.2s; }
+    .nav-bar button:hover { background: #e8755c; transform: translateY(-2px); }
+    .nav-bar button.activo { background: #d05a7e; }
+    .nav-controls { max-width: 1024px; margin: 10px auto; display: flex; gap: 10px; justify-content: center; }
+    .nav-controls button { background: #3d5a96; color: #fff; border: none; padding: 10px 28px; border-radius: 25px; cursor: pointer; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 15px; transition: all 0.2s; }
+    .nav-controls button:hover { background: #e8755c; transform: scale(1.05); }
+    .counter { max-width: 1024px; margin: 5px auto; text-align: center; font-size: 13px; color: #888; }
+    @media (max-width: 768px) {
+        .portada h1 { font-size: 32px; }
+        .portada h1 span { font-size: 24px; }
+        .portada .tema { font-size: 20px; }
+        .columns { flex-direction: column; }
+        .slide-body { padding: 20px; }
+        .slide-header h2 { font-size: 16px; }
+    }
+
+</style>
+</head>
+<body>
+
+<div class="nav-controls">
+    <button onclick="ant()">&#9664; Anterior</button>
+    <button onclick="sig()">Siguiente &#9654;</button>
+</div>
+<div class="counter" id="counter"></div>
+
+<div id="slides-container"></div>
+
+<script>
+const PORTADA = {
+    "etiqueta": "Tema 1.5 — Unidad 1",
+    "tema": "Publicar y compartir<br>la app con un enlace",
+    "instituto": "Instituto de Capacitación para el Trabajo del Estado de Hidalgo"
+};
+const slides = [
+    {
+        "tipo": "portada"
+    },
+    {
+        "titulo": "Índice",
+        "num": "2 / 34",
+        "body": "\n    <div class=\"columns\" style=\"font-size:18px;line-height:2.2;\">\n        <div><strong style=\"color:#3d5a96;\">1. Publicar</strong><br>\n        - Qué significa publicar<br>\n        - Publicar en AI Studio<br>\n        - Requisitos y enlace<br>\n        - Probar el enlace<br><br>\n        <strong style=\"color:#3d5a96;\">2. Difundir</strong><br>\n        - WhatsApp y redes<br>\n        - Código QR<br>\n        - Plan de 7 días</div>\n        <div><strong style=\"color:#3d5a96;\">3. Mantener</strong><br>\n        - Actualizar la app<br>\n        - Versiones<br>\n        - Seguridad<br><br>\n        <strong style=\"color:#3d5a96;\">4. Medir</strong><br>\n        - Métricas simples<br>\n        - Errores comunes<br><br>\n        <strong style=\"color:#3d5a96;\">5. Cerrar</strong><br>\n        - Actividad, rúbrica y resumen</div>\n    </div>\n    "
+    },
+    {
+        "titulo": "Objetivo de aprendizaje",
+        "num": "3 / 34",
+        "body": "\n    <p style=\"font-size:18px;line-height:1.7;margin-bottom:18px;\">Al terminar podrás <strong>publicar tu app, compartirla con un enlace y darle difusión</strong> de forma segura y ordenada.</p>\n    <div class=\"block block-blue\">\n        <div class=\"block-title\">Lo que sabrás hacer</div>\n        <ul>\n            <li>Publicar tu app y obtener un enlace.</li>\n            <li>Probar el enlace en computadora y celular.</li>\n            <li>Difundirla por WhatsApp, redes y código QR.</li>\n            <li>Actualizarla y cuidar la información al compartirla.</li>\n        </ul>\n    </div>\n    "
+    },
+    {
+        "titulo": "¿Qué significa publicar?",
+        "num": "4 / 34",
+        "body": "\n    <div class=\"columns\">\n        <div>\n            <strong style=\"color:#3d5a96;\">Antes</strong>\n            <ul>\n                <li>La app vive en tu cuenta.</li>\n                <li>Solo tú la ves en vista previa.</li>\n                <li>Depende de tu sesión.</li>\n            </ul>\n        </div>\n        <div>\n            <strong style=\"color:#3d5a96;\">Después</strong>\n            <ul>\n                <li>Tiene una dirección propia.</li>\n                <li>Cualquiera con el enlace la usa.</li>\n                <li>Funciona sin que estés conectado.</li>\n            </ul>\n        </div>\n    </div>\n    <div class=\"block block-vino\">\n        Publicar es el paso que convierte un proyecto en una herramienta para tus clientes.\n    </div>\n    "
+    },
+    {
+        "titulo": "Publicar en AI Studio",
+        "num": "5 / 34",
+        "body": "\n    <ol style=\"font-size:17px;line-height:2.1;\">\n        <li>Abre tu app en el modo Build.</li>\n        <li>Revisa que la versión sea la que probaste.</li>\n        <li>Busca la opción de publicar o compartir.</li>\n        <li>Confirma la publicación.</li>\n        <li>Copia el enlace que genera.</li>\n    </ol>\n    <div class=\"block block-blue\">\n        <div class=\"block-title\">Importante</div>\n        La opción de publicar puede depender del tipo de cuenta, la región y la versión. Si no aparece, usa la alternativa del video (más adelante).\n    </div>\n    "
+    },
+    {
+        "titulo": "Requisitos de la cuenta",
+        "num": "6 / 34",
+        "body": "\n    <table>\n        <tr><th>Requisito</th><th>Por qué</th></tr>\n        <tr><td>Cuenta de Google activa</td><td>Es la que conserva la app</td></tr>\n        <tr><td>Sesión iniciada</td><td>Para publicar desde tu cuenta</td></tr>\n        <tr><td>App probada</td><td>Para no publicar errores</td></tr>\n        <tr><td>Conexión estable</td><td>Para completar el proceso</td></tr>\n    </table>\n    <div class=\"block block-pink\">\n        Si compartes la cuenta con otra persona, coordina quién publica para no sobrescribir versiones.\n    </div>\n    "
+    },
+    {
+        "titulo": "El enlace para compartir",
+        "num": "7 / 34",
+        "body": "\n    <div class=\"block block-blue center\" style=\"font-size:18px;\">\n        https://...tu-app\n    </div>\n    <ul style=\"margin-top:12px;\">\n        <li>Es la dirección pública de tu app.</li>\n        <li>Se puede abrir en cualquier navegador.</li>\n        <li>No requiere instalar nada.</li>\n        <li>Se puede pegar en WhatsApp, redes o un QR.</li>\n    </ul>\n    <div class=\"block\">\n        <div class=\"block-title\">Consejo</div>\n        Guarda el enlace en un lugar seguro y anótalo en tu documento del proyecto.\n    </div>\n    "
+    },
+    {
+        "titulo": "Cómo probar el enlace",
+        "num": "8 / 34",
+        "body": "\n    <ol style=\"font-size:17px;line-height:2.1;\">\n        <li>Ábrelo en una ventana de incógnito.</li>\n        <li>Pruébalo desde tu teléfono con datos móviles.</li>\n        <li>Verifica todos los botones.</li>\n        <li>Haz un cálculo completo.</li>\n        <li>Pide a otra persona que lo abra.</li>\n    </ol>\n    <div class=\"block block-vino\">\n        <div class=\"block-title\">Regla</div>\n        Si el enlace falla en incógnito, es probable que dependa de tu sesión y no esté realmente pública.\n    </div>\n    "
+    },
+    {
+        "titulo": "Compartir por WhatsApp",
+        "num": "9 / 34",
+        "body": "\n    <div class=\"columns\">\n        <div>\n            <strong style=\"color:#3d5a96;\">Mensaje sugerido</strong>\n            <div class=\"block block-blue\" style=\"margin-top:8px;\">\n                \"Hola, ya está lista nuestra calculadora de cotizaciones. Ábrela aquí: [enlace]. Si tienes dudas, escríbeme.\"\n            </div>\n        </div>\n        <div>\n            <strong style=\"color:#3d5a96;\">Buenas prácticas</strong>\n            <ul>\n                <li>Explica para qué sirve.</li>\n                <li>Pide opinión, no solo \"mira\".</li>\n                <li>No lo envíes a grupos sin permiso.</li>\n            </ul>\n        </div>\n    </div>\n    "
+    },
+    {
+        "titulo": "Compartir en redes",
+        "num": "10 / 34",
+        "body": "\n    <ul style=\"font-size:17px;line-height:2.1;\">\n        <li>Publica el enlace en tu perfil o biografía.</li>\n        <li>Haz una publicación con una imagen de la app.</li>\n        <li>Explica el beneficio en una frase.</li>\n        <li>Invita a probarla y a comentar.</li>\n        <li>Responde las dudas en los comentarios.</li>\n    </ul>\n    <div class=\"block block-pink\">\n        <div class=\"block-title\">Cuidado</div>\n        No prometas funciones que la app todavía no tiene. La confianza se pierde rápido.\n    </div>\n    "
+    },
+    {
+        "titulo": "Código QR",
+        "num": "11 / 34",
+        "body": "\n    <p style=\"font-size:17px;line-height:1.7;\">Un código QR es una imagen que lleva al enlace. Es ideal para el mostrador, el menú impreso o una tarjeta.</p>\n    <ol style=\"font-size:17px;\">\n        <li>Copia el enlace de tu app.</li>\n        <li>Genera el QR con una herramienta gratuita.</li>\n        <li>Pruébalo con tu teléfono.</li>\n        <li>Imprímelo en buen tamaño.</li>\n        <li>Colócalo donde el cliente lo vea.</li>\n    </ol>\n    <div class=\"block block-blue\">\n        Incluye una frase: \"Escanea y calcula tu cotización\".\n    </div>\n    "
+    },
+    {
+        "titulo": "Alternativa: video demostrativo",
+        "num": "12 / 34",
+        "body": "\n    <div class=\"block block-vino\">\n        <div class=\"block-title\">Si no puedes publicar</div>\n        Graba un video de 2 a 3 minutos mostrando la app funcionando. Es una evidencia válida y útil para tu práctica.\n    </div>\n    <ol style=\"margin-top:10px;\">\n        <li>Muestra la pantalla completa.</li>\n        <li>Haz un cálculo real.</li>\n        <li>Explica qué problema resuelve.</li>\n        <li>Muestra el resultado final.</li>\n    </ol>\n    "
+    },
+    {
+        "titulo": "Actualizar la app publicada",
+        "num": "13 / 34",
+        "body": "\n    <div class=\"columns\">\n        <div>\n            <strong style=\"color:#3d5a96;\">Cuando cambie algo</strong>\n            <ul>\n                <li>Precios.</li>\n                <li>Textos.</li>\n                <li>Botones.</li>\n                <li>Diseño.</li>\n            </ul>\n        </div>\n        <div>\n            <strong style=\"color:#3d5a96;\">Cómo</strong>\n            <ul>\n                <li>Abre la app en Build.</li>\n                <li>Pide el cambio.</li>\n                <li>Prueba de nuevo.</li>\n                <li>Vuelve a publicar.</li>\n            </ul>\n        </div>\n    </div>\n    <div class=\"block block-pink\">\n        Actualiza en horario de baja demanda y avisa a tu equipo.\n    </div>\n    "
+    },
+    {
+        "titulo": "Control de versiones",
+        "num": "14 / 34",
+        "body": "\n    <table>\n        <tr><th>Versión</th><th>Cambio</th><th>Fecha</th></tr>\n        <tr><td>v1</td><td>Cotizador básico</td><td>15/04</td></tr>\n        <tr><td>v2</td><td>Botón de imprimir</td><td>18/04</td></tr>\n        <tr><td>v3</td><td>Precios actualizados</td><td>02/05</td></tr>\n        <tr><td>v4</td><td>Diseño móvil</td><td>10/05</td></tr>\n    </table>\n    <div class=\"block\">\n        Anota qué cambió en cada versión. Si algo falla, sabrás a dónde regresar.\n    </div>\n    "
+    },
+    {
+        "titulo": "Difusión responsable",
+        "num": "15 / 34",
+        "body": "\n    <ul style=\"font-size:17px;line-height:2.1;\">\n        <li>No envíes el enlace a personas que no lo pidieron.</li>\n        <li>Explica qué datos pide y para qué.</li>\n        <li>No uses la app para promociones engañosas.</li>\n        <li>Respeta la privacidad de tus clientes.</li>\n        <li>Atiende las quejas y corrige rápido.</li>\n    </ul>\n    <div class=\"block block-vino\">\n        La difusión es también la primera impresión de tu negocio.\n    </div>\n    "
+    },
+    {
+        "titulo": "Medir resultados",
+        "num": "16 / 34",
+        "body": "\n    <table>\n        <tr><th>Métrica</th><th>Cómo medirla</th></tr>\n        <tr><td>Cuántas personas la abren</td><td>Conteo de clics del enlace o del QR</td></tr>\n        <tr><td>Cuántas la usan</td><td>Comentarios o pedidos recibidos</td></tr>\n        <tr><td>Dudas frecuentes</td><td>Preguntas repetidas en WhatsApp</td></tr>\n        <tr><td>Errores reportados</td><td>Lista de fallas que te comentan</td></tr>\n    </table>\n    <div class=\"block block-blue\">\n        No necesitas analítica avanzada: con una libreta y el conteo de mensajes tienes suficiente para empezar.\n    </div>\n    "
+    },
+    {
+        "titulo": "Seguridad al compartir",
+        "num": "17 / 34",
+        "body": "\n    <div class=\"block block-pink\">\n        <div class=\"block-title\">Antes de difundir</div>\n        Revisa que el enlace no muestre datos internos, nombres de clientes ni información de prueba.\n    </div>\n    <ul style=\"margin-top:10px;\">\n        <li>Prueba el enlace en una ventana privada.</li>\n        <li>Revisa el contenido con otra persona.</li>\n        <li>No compartas capturas con datos reales.</li>\n        <li>Si detectas un error, despublica o corrige de inmediato.</li>\n    </ul>\n    "
+    },
+    {
+        "titulo": "Qué hacer si no puedes publicar",
+        "num": "18 / 34",
+        "body": "\n    <div class=\"columns\">\n        <div>\n            <strong style=\"color:#3d5a96;\">Posibles causas</strong>\n            <ul>\n                <li>Tu cuenta no tiene la opción.</li>\n                <li>La región o el plan lo limita.</li>\n                <li>Falta completar un paso.</li>\n            </ul>\n        </div>\n        <div>\n            <strong style=\"color:#3d5a96;\">Alternativas</strong>\n            <ul>\n                <li>Grabar un video.</li>\n                <li>Exportar el código y publicarlo en otro servicio.</li>\n                <li>Pedir apoyo al docente.</li>\n            </ul>\n        </div>\n    </div>\n    <div class=\"block\">\n        La práctica se evalúa por el resultado y la evidencia, no por la herramienta específica.\n    </div>\n    "
+    },
+    {
+        "titulo": "Cuándo usar enlace y cuándo video",
+        "num": "19 / 34",
+        "body": "\n    <table>\n        <tr><th>Situación</th><th>Recomendación</th></tr>\n        <tr><td>App lista y cuenta habilitada</td><td>Enlace público</td></tr>\n        <tr><td>App lista y sin opción de publicar</td><td>Video demostrativo</td></tr>\n        <tr><td>Para mostrar a un cliente</td><td>Enlace + explicación breve</td></tr>\n        <tr><td>Para la práctica del curso</td><td>Enlace o video, según disponibilidad</td></tr>\n    </table>\n    "
+    },
+    {
+        "titulo": "Errores comunes",
+        "num": "20 / 34",
+        "body": "\n    <table>\n        <tr><th>Error</th><th>Consecuencia</th><th>Solución</th></tr>\n        <tr><td>Publicar sin probar</td><td>El cliente ve errores</td><td>Probar en incógnito</td></tr>\n        <tr><td>Compartir el enlace equivocado</td><td>Nadie llega a la app</td><td>Verificar el enlace</td></tr>\n        <tr><td>No actualizar precios</td><td>Cobros incorrectos</td><td>Revisar antes de difundir</td></tr>\n        <tr><td>Difundir sin contexto</td><td>Nadie entiende para qué sirve</td><td>Explicar el beneficio</td></tr>\n    </table>\n    "
+    },
+    {
+        "titulo": "Checklist antes de publicar",
+        "num": "21 / 34",
+        "body": "\n    <ul style=\"font-size:17px;line-height:2.1;\">\n        <li>La app está probada y sin errores conocidos.</li>\n        <li>Los cálculos coinciden con la prueba a mano.</li>\n        <li>No contiene datos personales.</li>\n        <li>Se ve bien en el celular.</li>\n        <li>Tengo una copia de respaldo.</li>\n        <li>Escribí qué versión estoy publicando.</li>\n    </ul>\n    "
+    },
+    {
+        "titulo": "Checklist después de publicar",
+        "num": "22 / 34",
+        "body": "\n    <ul style=\"font-size:17px;line-height:2.1;\">\n        <li>Abrí el enlace en incógnito y funcionó.</li>\n        <li>Lo probé en mi teléfono.</li>\n        <li>Otra persona pudo usarlo sin ayuda.</li>\n        <li>El mensaje de WhatsApp incluye el enlace.</li>\n        <li>El QR lleva a la app correcta.</li>\n        <li>Guardé el enlace y la fecha.</li>\n    </ul>\n    "
+    },
+    {
+        "titulo": "Presentar tu app a un cliente",
+        "num": "23 / 34",
+        "body": "\n    <ol style=\"font-size:17px;line-height:2.1;\">\n        <li>Explica el problema en una frase.</li>\n        <li>Muestra la app funcionando.</li>\n        <li>Haz un ejemplo con sus datos.</li>\n        <li>Explica qué no hace todavía.</li>\n        <li>Invita a probarla y pide opinión.</li>\n    </ol>\n    <div class=\"block block-blue\">\n        <div class=\"block-title\">Frase útil</div>\n        \"Esta herramienta te ayuda a calcular tu cotización en un minuto; si algo no te funciona, dímelo y lo ajusto.\"\n    </div>\n    "
+    },
+    {
+        "titulo": "Plan de difusión de 7 días",
+        "num": "24 / 34",
+        "body": "\n    <table>\n        <tr><th>Día</th><th>Acción</th></tr>\n        <tr><td>1</td><td>Probar el enlace y corregir errores</td></tr>\n        <tr><td>2</td><td>Compartir con una persona de confianza</td></tr>\n        <tr><td>3</td><td>Publicar en tu estado de WhatsApp</td></tr>\n        <tr><td>4</td><td>Publicar en Facebook o Instagram</td></tr>\n        <tr><td>5</td><td>Colocar el QR en el mostrador</td></tr>\n        <tr><td>6</td><td>Pedir opiniones y anotarlas</td></tr>\n        <tr><td>7</td><td>Ajustar y volver a publicar</td></tr>\n    </table>\n    "
+    },
+    {
+        "titulo": "Métricas simples",
+        "num": "25 / 34",
+        "body": "\n    <div class=\"columns\">\n        <div class=\"block block-blue\">\n            <div class=\"block-title\">Qué contar</div>\n            <ul>\n                <li>Personas que abrieron.</li>\n                <li>Personas que usaron.</li>\n                <li>Dudas repetidas.</li>\n                <li>Errores reportados.</li>\n            </ul>\n        </div>\n        <div class=\"block block-pink\">\n            <div class=\"block-title\">Qué mejorar</div>\n            <ul>\n                <li>El texto de presentación.</li>\n                <li>La ubicación del QR.</li>\n                <li>Los campos confusos.</li>\n                <li>La velocidad de respuesta.</li>\n            </ul>\n        </div>\n    </div>\n    "
+    },
+    {
+        "titulo": "Actividad práctica",
+        "num": "26 / 34",
+        "body": "\n    <p style=\"font-size:17px;margin-bottom:10px;\"><strong>Meta:</strong> publicar tu app y difundirla con evidencia.</p>\n    <ol style=\"font-size:16px;line-height:2;\">\n        <li>Publica la versión revisada de tu app.</li>\n        <li>Prueba el enlace en incógnito y en celular.</li>\n        <li>Genera un código QR.</li>\n        <li>Comparte con una persona y pide opinión.</li>\n        <li>Anota los comentarios y corrige lo necesario.</li>\n        <li>Entrega el enlace, el QR y las capturas.</li>\n    </ol>\n    <div class=\"block block-blue\">\n        <div class=\"block-title\">Entregable</div>\n        Un PDF \"Mi negocio en línea\" con el enlace, el QR, las capturas y una breve explicación.\n    </div>\n    "
+    },
+    {
+        "titulo": "Rúbrica de la actividad",
+        "num": "27 / 34",
+        "body": "\n    <table>\n        <tr><th>Criterio</th><th>Peso</th><th>Qué se observa</th></tr>\n        <tr><td>Publicación</td><td>30%</td><td>Enlace funcional o video claro</td></tr>\n        <tr><td>Pruebas</td><td>25%</td><td>Incisgnito y celular documentados</td></tr>\n        <tr><td>Difusión</td><td>25%</td><td>QR, mensaje y publicación</td></tr>\n        <tr><td>Seguridad</td><td>20%</td><td>Sin datos personales</td></tr>\n    </table>\n    "
+    },
+    {
+        "titulo": "Resumen",
+        "num": "28 / 34",
+        "body": "\n    <ul style=\"font-size:17px;line-height:2.2;\">\n        <li>Publicar convierte tu app en una herramienta para clientes.</li>\n        <li>El enlace se prueba en incógnito y en celular.</li>\n        <li>El QR y WhatsApp son los canales más efectivos para un negocio pequeño.</li>\n        <li>Actualizar y versionar evita errores costosos.</li>\n        <li>La difusión responsable cuida la confianza del cliente.</li>\n    </ul>\n    <div class=\"block center\" style=\"margin-top:15px;\">\n        <div class=\"block-title\">Frase final</div>\n        <em>\"Una app publicada y bien explicada vale más que diez proyectos guardados.\"</em>\n    </div>\n    "
+    },
+    {
+        "titulo": "Autoevaluación",
+        "num": "29 / 34",
+        "body": "\n    <ol style=\"font-size:17px;line-height:2.3;\">\n        <li>¿Qué diferencia hay entre vista previa y app publicada?</li>\n        <li>¿Cómo compruebas que el enlace es público?</li>\n        <li>¿Para qué sirve un código QR?</li>\n        <li>¿Qué haces si no puedes publicar?</li>\n        <li>¿Qué revisas antes de difundir la app?</li>\n    </ol>\n    "
+    },
+    {
+        "titulo": "Glosario",
+        "num": "30 / 34",
+        "body": "\n    <table style=\"font-size:14px;\">\n        <tr><th>Término</th><th>Significado</th></tr>\n        <tr><td>Publicar</td><td>Poner la app en un enlace accesible.</td></tr>\n        <tr><td>Enlace</td><td>Dirección que abre la app en el navegador.</td></tr>\n        <tr><td>QR</td><td>Imagen que lleva a un enlace al escanearla.</td></tr>\n        <tr><td>Versión</td><td>Copia identificada de la app en un momento dado.</td></tr>\n        <tr><td>Difusión</td><td>Acciones para dar a conocer la app.</td></tr>\n    </table>\n    "
+    },
+    {
+        "titulo": "Recursos",
+        "num": "31 / 34",
+        "body": "\n    <div class=\"block block-blue\">\n        <div class=\"block-title\">Herramientas gratuitas</div>\n        <ul>\n            <li>Generador de códigos QR en línea.</li>\n            <li>Editor de imágenes del teléfono.</li>\n            <li>WhatsApp Business para compartir el enlace.</li>\n            <li>Google Forms para recoger opiniones.</li>\n        </ul>\n    </div>\n    <div class=\"block\">\n        <div class=\"block-title\">Documentos del curso</div>\n        <ul>\n            <li>Manual de la Unidad 1.</li>\n            <li>Plantilla \"Mi negocio en línea\".</li>\n            <li>Lista de verificación de publicación.</li>\n        </ul>\n    </div>\n    "
+    },
+    {
+        "titulo": "Preguntas frecuentes",
+        "num": "32 / 34",
+        "body": "\n    <div class=\"block block-blue\">\n        <div class=\"block-title\">¿El enlace caduca?</div>\n        Mientras la app siga publicada en tu cuenta, el enlace funciona. Si la eliminas, deja de estar disponible.\n    </div>\n    <div class=\"block block-pink\">\n        <div class=\"block-title\">¿Puedo cambiar la app después de publicarla?</div>\n        Sí. Editas en Build, pruebas y vuelves a publicar. El enlace se mantiene.\n    </div>\n    <div class=\"block block-vino\">\n        <div class=\"block-title\">¿Necesito un dominio propio?</div>\n        No para empezar. El enlace de la plataforma es suficiente.\n    </div>\n    "
+    },
+    {
+        "titulo": "Consejos finales",
+        "num": "33 / 34",
+        "body": "\n    <ul style=\"font-size:17px;line-height:2.2;\">\n        <li>Publica solo cuando hayas probado.</li>\n        <li>Explica siempre para qué sirve tu app.</li>\n        <li>Pide opinión a tres personas antes de difundir masivamente.</li>\n        <li>Corrige rápido: la primera impresión cuenta.</li>\n        <li>Guarda el enlace y el QR en tu documento del negocio.</li>\n    </ul>\n    <div class=\"block block-blue\">\n        Con esto cierras la Unidad 1: ya tienes una app creada, probada, revisada y publicada.\n    </div>\n    "
+    },
+    {
+        "titulo": "Gracias por su atención",
+        "num": "34 / 34",
+        "body": "<div class=\"final\">\n            <h2>¿Dudas o comentarios?</h2>\n            <p>Participa en el foro del tema</p>\n            <p style=\"margin-top:30px;color:#3d5a96;font-weight:700;\">ICATHI 4.0 — Inteligencia Artificial para tu Negocio</p>\n        </div>"
+    }
+];
+
+let actual = 0;
+
+function renderSlide(i) {
+    const s = slides[i];
+    const c = document.getElementById('slides-container');
+    if (s.tipo === 'portada') {
+        c.innerHTML = '<div class="slide portada">' +
+            '<div class="portada-bg"></div>' +
+            '<div class="franja1"></div><div class="franja2"></div><div class="franja3"></div><div class="franja4"></div>' +
+            '<div class="portada-content">' +
+            '<div class="campus">CAMPUS VIRTUAL</div>' +
+            '<h1>Inteligencia Artificial<span>para tu Negocio</span></h1>' +
+            '<div class="tema-label">' + PORTADA.etiqueta + '</div>' +
+            '<div class="tema">' + PORTADA.tema + '</div>' +
+            '<div class="instituto">' + PORTADA.instituto + '</div>' +
+            '<div class="fecha">2026</div>' +
+            '</div></div>';
+    } else {
+        c.innerHTML = '<div class="slide">' +
+            '<div class="slide-header"><h2>' + s.titulo + '</h2><span class="num">' + s.num + '</span></div>' +
+            '<div class="slide-body">' + s.body + '</div>' +
+            '<div class="slide-footer"><span>ICATHI 4.0</span><span>' + s.num + '</span></div>' +
+            '</div>';
+    }
+    document.getElementById('counter').textContent = 'Diapositiva ' + (i + 1) + ' de ' + slides.length;
+    document.querySelectorAll('.nav-bar button').forEach((b, idx) => {
+        b.classList.toggle('activo', idx === i);
+    });
+}
+
+function sig() {
+    if (actual < slides.length - 1) { actual++; renderSlide(actual); }
+}
+function ant() {
+    if (actual > 0) { actual--; renderSlide(actual); }
+}
+
+// Nav bar
+document.addEventListener('DOMContentLoaded', () => {
+    const nav = document.createElement('div');
+    nav.className = 'nav-bar';
+    slides.forEach((_, i) => {
+        const b = document.createElement('button');
+        b.textContent = i + 1;
+        b.onclick = () => { actual = i; renderSlide(i); };
+        nav.appendChild(b);
+    });
+    document.body.insertBefore(nav, document.querySelector('.nav-controls'));
+    renderSlide(0);
+});
+</script>
+
+</body>
+</html>
